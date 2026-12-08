@@ -24,6 +24,30 @@
           "value": "首项为零立即给出第 1 类素数为空的字面结论。结合反射同余与下标 3j+1 的三进非整除，还可对每个素数构造非零见证。"
         }
       },
+      "review": {
+        "boundary_cases": "The factors include k=0 and k=n. At n=0 the product is 1, so a(0)=0 and every prime divides it under ordinary integer divisibility. The first terms 0,1,3,-12 agree with the source. For positive nonzero witnesses, p=2 uses n=3 and p=3 uses n=2.",
+        "correspondence": {
+          "conclusion": "For every prime p there exists some natural index n with p dividing a(n), equivalently the source class of type 1 primes is empty.",
+          "correspondence": "The pair constructor in Zsqrtd at parameter -3 gives factors (1,k). The inclusive finite product is encoded by Finset.range (n+1). Its .im field is exactly a(n). Nat.Prime, natural existential quantification, and integer divisibility implement the source quantifiers.",
+          "definitions": "The product P_n has factors 1+k√(-3) for 0≤k≤n, and a(n) is its integer coefficient of √(-3), which is its complex imaginary part divided by √3. A type 1 prime divides no a(n).",
+          "hypotheses": "p is a natural prime. Indices n range over all natural numbers starting at zero, with integer divisibility applied to the signed coordinate.",
+          "reviewer": "site-review-CF68G8Ilft3IwH6WpNCT0IyhRe2eiqNf8az7sRKLj1k",
+          "scope": "The type 1 emptiness conjecture for A363412. The original type 1 definition and statement have no positive-index or nonzero-term condition. The possible intended restriction is documented in the publication assumptions. Other clauses on prime types and valuations concern separate mathematical statements.",
+          "source_statement": "OEIS A363412 revision #19, %N, %S, %O and %C paragraphs Type 1 and We conjecture that in this case. Revision #2 history attributes the original question to Peter Bala on June 1, 2023."
+        },
+        "dependencies": "Peter Bala’s OEIS A363412 revision #19 and revision #2 history, Mathlib Zsqrtd and Nat.Prime, and the pinned TrureTuring BalaA363411.b, BalaA363412.result and BalaA363412.reflection_congruences at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "p, n and k are natural numbers, a(n) is an integer, and the finite product lies in the quadratic integer ring Z[√(-3)].",
+        "evidence": {
+          "audit_sha256": "f9a7d24068aa9f13afb04151b2f961238321bf47f6864936d9b414695e3c6ae6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a28a714ecf9b6a95654ebed16eccf35d6e0ebcf0ad39266dea6434e1001933bc"
+        },
+        "nonvacuity": "The original quantification is over actual primes and its existential condition has the uniform witness zero. The provided proof establishes the stronger property by constructing a nonzero term using the two residue classes modulo 3 for p>3, and the two exceptional primes explicitly.",
+        "preparer": "site-publication-10bf28ea32a4d7f5ca6ffa903261d280d7da270b",
+        "reviewer": "site-review-CF68G8Ilft3IwH6WpNCT0IyhRe2eiqNf8az7sRKLj1k",
+        "source_sha256": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17",
+        "target_digest": "5a4ceaaccfb493d322b9863b2ff3a170a8ff8d4a05a9548e897e551ac4f81210"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "10bf28ea32a4d7f5ca6ffa903261d280d7da270b",
         "sha256": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a4ceaaccfb493d322b9863b2ff3a170a8ff8d4a05a9548e897e551ac4f81210"
     }
   }
