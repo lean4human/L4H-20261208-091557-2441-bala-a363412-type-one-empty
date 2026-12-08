@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "P_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=x(n)+a(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].",
+      "id": "quadratic-product",
+      "lean_fragment": "  (∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall p\\in\\mathbb N,\\quad p\\text{ prime}\\ \\Longrightarrow\\",
+      "id": "prime-domain",
+      "lean_fragment": "∀ p : ℕ, p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists n\\in\\mathbb N,\\quad p\\mid a(n).",
+      "id": "divisibility-witness",
+      "lean_fragment": "∃ n : ℕ, (p : ℤ) ∣ balaA363412Term n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-10bf28ea32a4d7f5ca6ffa903261d280d7da270b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the empty type 1 class using every positive rational prime and an integer divisibility witness at a natural index. Its source offset is zero. The independently checked proof also constructs a nonzero term for each prime.",
+      "credit": "Peter Bala introduced the conjecture on June 1, 2023 in OEIS A363412 revision #2, with the wording retained in revision #19 dated March 27, 2025. Victor H. Moll’s 2012 Note 5.4 supplies the analogous prime-type terminology. The proof uses the fixed TrureTuring nondivisibility and reflection results.",
+      "motivation": "Bala extended Moll’s prime types for Gaussian integer products to the imaginary coordinate of the quadratic integer product defining A363412. Type 1 primes are those that divide no sequence term.",
+      "statement": "For each nonnegative integer $n$, define the integer coordinates $x(n)$ and $a(n)$ by\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=x(n)+a(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\nThe coefficient $a(n)$ is the imaginary part of $P_n$ divided by $\\sqrt{3}$ and is the term of OEIS A363412. A prime is of type 1 if it divides no term of this sequence. Peter Bala conjectured that there are no type 1 primes. In the wording of the entry, every prime divides some term.\n\n$$\n\\forall p\\in\\mathbb N,\\quad p\\text{ prime}\\ \\Longrightarrow\\\n\\exists n\\in\\mathbb N,\\quad p\\mid a(n).\n$$",
+      "title": "Peter Bala’s conjecture that OEIS A363412 has no type 1 primes"
+    },
+    "zh": {
+      "contribution": "冻结目标对所有自然素数要求存在自然下标的整数整除见证。原始数列从零开始。独立核验的完整解答还能为每个素数给出非零项见证。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363412 第 2 版提出猜想，2025 年 3 月 27 日的第 19 版保留该表述。Victor H. Moll 的 2012 年论文注 5.4 给出类比的素数分类术语。证明使用固定上游的三进非整除及反射同余结论。",
+      "motivation": "Bala 将 Moll 对高斯整数乘积的素数分类推广到二次整数乘积虚坐标数列 A363412。第 1 类素数不整除数列的任何一项。",
+      "statement": "对每个非负整数 $n$，由下式定义整数坐标 $x(n)$ 和 $a(n)$。\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=x(n)+a(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\n系数 $a(n)$ 是 $P_n$ 的虚部除以 $\\sqrt{3}$，即 OEIS A363412 的第 $n$ 项。若素数 $p$ 不整除该数列的任何一项，就称 $p$ 为第 1 类素数。Peter Bala 猜想第 1 类素数集合为空。按该条目的表述，每个素数都整除数列的某一项。\n\n$$\n\\forall p\\in\\mathbb N,\\quad p\\text{ prime}\\ \\Longrightarrow\\\n\\exists n\\in\\mathbb N,\\quad p\\mid a(n).\n$$",
+      "title": "Peter Bala 关于 OEIS A363412 的第 1 类素数集合为空的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091557-2441-bala-a363412-type-one-empty",
+  "review_scope": {
+    "boundary_cases": "The factors include k=0 and k=n. At n=0 the product is 1, so a(0)=0 and every prime divides it under ordinary integer divisibility. The first terms 0,1,3,-12 agree with the source. For positive nonzero witnesses, p=2 uses n=3 and p=3 uses n=2.",
+    "correspondence": {
+      "conclusion": "For every prime p there exists some natural index n with p dividing a(n), equivalently the source class of type 1 primes is empty.",
+      "correspondence": "The pair constructor in Zsqrtd at parameter -3 gives factors (1,k). The inclusive finite product is encoded by Finset.range (n+1). Its .im field is exactly a(n). Nat.Prime, natural existential quantification, and integer divisibility implement the source quantifiers.",
+      "definitions": "The product P_n has factors 1+k√(-3) for 0≤k≤n, and a(n) is its integer coefficient of √(-3), which is its complex imaginary part divided by √3. A type 1 prime divides no a(n).",
+      "hypotheses": "p is a natural prime. Indices n range over all natural numbers starting at zero, with integer divisibility applied to the signed coordinate.",
+      "reviewer": "site-review-CF68G8Ilft3IwH6WpNCT0IyhRe2eiqNf8az7sRKLj1k",
+      "scope": "The type 1 emptiness conjecture for A363412. The original type 1 definition and statement have no positive-index or nonzero-term condition. The possible intended restriction is documented in the publication assumptions. Other clauses on prime types and valuations concern separate mathematical statements.",
+      "source_statement": "OEIS A363412 revision #19, %N, %S, %O and %C paragraphs Type 1 and We conjecture that in this case. Revision #2 history attributes the original question to Peter Bala on June 1, 2023."
+    },
+    "dependencies": "Peter Bala’s OEIS A363412 revision #19 and revision #2 history, Mathlib Zsqrtd and Nat.Prime, and the pinned TrureTuring BalaA363411.b, BalaA363412.result and BalaA363412.reflection_congruences at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "p, n and k are natural numbers, a(n) is an integer, and the finite product lies in the quadratic integer ring Z[√(-3)].",
+    "nonvacuity": "The original quantification is over actual primes and its existential condition has the uniform witness zero. The provided proof establishes the stronger property by constructing a nonzero term using the two residue classes modulo 3 for p>3, and the two exceptional primes explicitly.",
+    "preparer": "site-publication-10bf28ea32a4d7f5ca6ffa903261d280d7da270b",
+    "reviewer": "site-review-CF68G8Ilft3IwH6WpNCT0IyhRe2eiqNf8az7sRKLj1k",
+    "source_sha256": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17",
+    "target_digest": "5a4ceaaccfb493d322b9863b2ff3a170a8ff8d4a05a9548e897e551ac4f81210"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363412. Revision #19, %C paragraphs beginning “Type 1” and “We conjecture that in this case”. The product is in %N, the initial zero is in %S and %F, and the offset is in %O 0,3.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed this conjecture in OEIS revision #2. The original entry credits Victor H. Moll for the analogous prime types in the Gaussian setting. TrureTuring separately formalized the nondivisibility at indices 3j+1 and the reflection congruences used to derive nonzero witnesses.",
+    "revision": "10bf28ea32a4d7f5ca6ffa903261d280d7da270b",
+    "sha256": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17"
+  },
+  "source_digest": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17",
+  "sources": {
+    "README.md": {
+      "sha256": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\n/-- The coefficient of `√(-3)` in the product defining OEIS A363412. -/\ndef balaA363412Term (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))).im\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∃ n : ℕ, (p : ℤ) ∣ balaA363412Term n\n",
+    "state": "preparing",
+    "target_digest": "5a4ceaaccfb493d322b9863b2ff3a170a8ff8d4a05a9548e897e551ac4f81210"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the sole factor is 1, with imaginary coordinate zero. The first four coefficients are 0,1,3,-12, checked by Lean and matching the OEIS data.",
+      "clause": "quadratic-product",
+      "conclusion": "The Lean definition gives the exact signed integer sequence A363412 term-by-term. Independent compilation verifies definitional equality to BalaA363411.b.",
+      "definitions": "Mathlib Zsqrtd represents an integer pair with multiplication determined by t²=-3. The constructor ⟨1,k⟩ encodes 1+kt, and the .im field is the coefficient of t, which equals Im(P_n)/√3 under the source complex embedding.",
+      "dependencies": "A363412 revision #19 %N, %S, %O, and the pinned BalaA363411.P and b definitions. Mathlib Finset.range and Zsqrtd.",
+      "hypotheses": "n is a natural number and k is drawn from Finset.range (n+1). The source has offset 0,3.",
+      "nonvacuity": "The product can have negative terms, including a(3)=-12, and the coefficient remains an integer, so integer divisibility has the correct signed domain.",
+      "quantifiers": "For every n≥0 the term comes from the product with factor index k taking all integers from zero through n inclusive.",
+      "scope_and_credit": "Peter Bala’s A363412 is the imaginary coefficient of the same product whose real coordinate is A363411. The latter entry has its own prime-list question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes p=2 and p=3. The stronger proof supplies the explicit respective indices 3 and 2, with terms -12 and 3.",
+      "clause": "prime-domain",
+      "conclusion": "Every prime belongs to the complement of the type 1 class, so the claimed type 1 class is empty.",
+      "definitions": "Nat.Prime captures the rational positive primes, and (p : ℤ) casts them to the integer divisors of a(n).",
+      "dependencies": "A363412 revision #19 %C Type 1 and the following conjecture paragraph. Mathlib Nat.Prime.",
+      "hypotheses": "Primality is the sole restriction on p. The classes modulo 3 appear only in the proof construction.",
+      "nonvacuity": "There are genuine prime instances, and the witness construction handles all p>3 by p mod 3 equal to 1 or 2. This applies regardless of split or inert behavior.",
+      "quantifiers": "The original statement says every prime p, with no prime-size bound or residue class restriction. The target universally quantifies over natural p and assumes p.Prime.",
+      "scope_and_credit": "Bala stated the unbounded prime assertion on A363412 in revision #2. The A363411 type 1 prefix uses primes through 101 and a different coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a(0)=0, and every integer prime divides zero. For p=2 and p=3 the nonzero witnesses are a(3)=-12 and a(2)=3.",
+      "clause": "divisibility-witness",
+      "conclusion": "Every prime divides some term. The verified adapter proves the exact frozen proposition, using the stronger nonzero witness lemma.",
+      "definitions": "Integer divisibility p∣a(n) expresses exactly the complement of the type 1 condition that no sequence term is divisible by p.",
+      "dependencies": "A363412 revision #19 %C and %F. TrureTuring BalaA363412.result and reflection_congruences at the fixed SHA, plus the independently compiled adapter.",
+      "hypotheses": "The source permits n=0, and no nonzero restriction occurs in the two %C paragraphs. The published assumptions explicitly record this point and the uncertainty about intended restrictions.",
+      "nonvacuity": "For p>3 take n=2p-1 if p≡1 mod 3 and n=p-1 if p≡2 mod 3. This gives n≡1 mod 3 and p∣n+1. Nondivisibility by 3 shows a(n)≠0. Reflection gives p∣2a(n), and primality with p≠2 gives p∣a(n). Thus all prime cases also admit nonzero witnesses, which necessarily have positive index.",
+      "quantifiers": "For each prime there exists at least one n in the naturals with p dividing the signed integer sequence term. The witness is allowed to depend on p.",
+      "scope_and_credit": "Bala’s exact wording is preserved with the zero-term observation. The stronger proof uses the pinned TrureTuring reflection and nondivisibility theorems.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a28a714ecf9b6a95654ebed16eccf35d6e0ebcf0ad39266dea6434e1001933bc",
+  "repository": "lean4human/L4H-20261208-091557-2441-bala-a363412-type-one-empty",
+  "reviewer_operation": "site-review-CF68G8Ilft3IwH6WpNCT0IyhRe2eiqNf8az7sRKLj1k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS internal text and early revision history independently establish the source clause, initial zero, integer product, natural offset and attribution. The bilingual publication response and the manuscript at the review entry’s source revision preserve all these conditions. The official Target.lean byte digest matches the publication, and its product is definitionally equal to the pinned upstream coordinate. The theorem and stronger nonzero witness adapter were independently compiled from the pinned upstream module sources and frozen target with Lean 4.35.0 and matching Mathlib. The audited axioms are propext, Classical.choice and Quot.sound. The original literal assertion and the documented possible intended restriction both have the supplied complete proof evidence. The related A363411 prime prefix, A363412 three-adic questions, and asymptotic valuation questions have distinct targets.",
+  "source_digest": "d17fc1f356898cbb6a1f7d902078a7409803c127ba39cdd59d5de0509ee63c17",
+  "target_id": "proposition"
+}
